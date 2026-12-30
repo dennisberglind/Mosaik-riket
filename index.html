@@ -2315,7 +2315,10 @@
       btn.textContent = entry.price + ' guld'; btn.disabled = !canBuy;
       btn.onclick = () => {
         if (state.gold < entry.price) return;
-        const item = entry.create(); if (!addToInventory(item)) return;
+        const item = entry.create(); if (item.kind === 'armor' || item.kind === 'blade') {
+          attachElementalRolls(item, item.kind, item.tier || item.level || 1);
+          }
+        if (!addToInventory(item)) return;
         state.gold -= entry.price;
         sfx.coin(); toast('Köpte ' + item.name + '!'); updateHud(); openShop();
       };
