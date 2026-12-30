@@ -305,6 +305,13 @@
 <script src="./js/audio.js"></script>
 <script src="./js/elements.js"></script>
 <script>
+  function attachElementalRolls(item, slot, tier) {
+  const api = window.MosaikElements;
+  if (!api || !item) return item;
+  const rolled = api.rollGearAffixes({ slot: slot, tier: tier || 1 });
+  item.elemental = rolled;
+  return item;
+}
 (function () {
   'use strict';
 
